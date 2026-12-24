@@ -33,7 +33,7 @@ export default function StatisticsPage() {
     <>
       <PageHeader title="Statistics" description="Dihitung dari pemakaian dan pencucian yang tercatat." />
       <dl className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {tiles.map((t) => <div key={t.label} className="rounded-xl border border-line bg-surface p-4 shadow-card"><dt className="text-sm text-ink-2">{t.label}</dt><dd className="mt-1 text-2xl font-semibold tracking-tight">{t.value}</dd><dd className="mt-0.5 text-xs text-ink-2">{t.note}</dd></div>)}
+        {tiles.map((t) => <div key={t.label} className="rounded-2xl border border-transparent bg-surface p-4 shadow-card"><dt className="text-sm text-ink-2">{t.label}</dt><dd className="mt-1 text-2xl font-semibold tracking-tight">{t.value}</dd><dd className="mt-0.5 text-xs text-ink-2">{t.note}</dd></div>)}
       </dl>
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         <Card title="Pemakaian per bulan" description="Enam bulan terakhir"><Columns unit="pemakaian" rows={s.months.map((m) => ({ key: m.month, label: formatMonth(m.month).slice(0, 3), name: formatMonth(m.month), value: m.count }))} /></Card>

@@ -46,7 +46,7 @@ export function Shell({ children, alerts: initial, undo, userName, photoId, them
 
   const link = ({ href, label, icon: Icon }: (typeof NAV)[number]) => (
     <Link key={href} href={href} onClick={() => setMenu(false)} aria-current={active(href) ? "page" : undefined}
-      className={cn("flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm transition-colors", active(href) ? "bg-accent-soft font-semibold text-ink" : "text-ink-2 hover:bg-muted hover:text-ink")}>
+      className={cn("flex min-h-11 items-center gap-3 rounded-full px-4 text-sm transition-colors", active(href) ? "bg-ink font-medium text-bg" : "text-ink-2 hover:bg-ink/5 hover:text-ink")}>
       <Icon className="size-[1.15rem]" strokeWidth={1.75} aria-hidden />
       {label}
     </Link>
@@ -64,13 +64,13 @@ export function Shell({ children, alerts: initial, undo, userName, photoId, them
   return (
     <div className="min-h-dvh lg:pl-60">
       <a href="#main" className="sr-only z-50 rounded-lg bg-surface px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Lewati ke konten</a>
-      <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-line bg-surface px-3 py-5 lg:flex">
-        <Link href="/" className="mb-6 px-3 text-lg font-semibold tracking-tight">My Wardrobe</Link>
+      <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col px-3 py-6 lg:flex">
+        <Link href="/" className="mb-7 px-4 text-xl font-semibold tracking-tight">My Wardrobe</Link>
         <nav aria-label="Menu utama" className="flex-1 space-y-0.5 overflow-y-auto">{NAV.map(link)}</nav>
         {profile}
       </aside>
 
-      <header className="sticky top-0 z-30 flex h-14 items-center gap-1 border-b border-line bg-bg/90 px-4 backdrop-blur sm:px-6 lg:h-16 lg:px-8">
+      <header className="sticky top-0 z-30 flex h-14 items-center gap-1 bg-bg/90 px-4 backdrop-blur sm:px-6 lg:h-16 lg:px-8">
         <Link href="/" className="font-semibold tracking-tight lg:hidden">My Wardrobe</Link>
         <div className="flex-1" />
         {undo && (
@@ -84,15 +84,15 @@ export function Shell({ children, alerts: initial, undo, userName, photoId, them
         </Button>
       </header>
 
-      <main id="main" className="overflow-x-clip mx-auto max-w-6xl px-4 pt-5 pb-28 sm:px-6 lg:px-8 lg:pt-8 lg:pb-12">{children}</main>
+      <main id="main" className="overflow-x-clip mx-auto max-w-6xl px-4 pt-5 pb-28 sm:px-6 lg:px-8 lg:pt-2 lg:pb-12">{children}</main>
 
       <nav aria-label="Navigasi cepat" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
         {PRIMARY.map(({ href, label, icon: Icon }) => (
-          <Link key={href} href={href} aria-current={active(href) ? "page" : undefined} className={cn("flex h-16 flex-col items-center justify-center gap-1 text-[0.6875rem]", active(href) ? "font-semibold text-accent" : "text-ink-2")}>
+          <Link key={href} href={href} aria-current={active(href) ? "page" : undefined} className={cn("flex h-16 flex-col items-center justify-center gap-1 text-[0.6875rem]", active(href) ? "font-semibold text-ink" : "text-ink-2")}>
             <Icon className="size-5" strokeWidth={1.75} aria-hidden /> {label.replace("My ", "")}
           </Link>
         ))}
-        <button type="button" onClick={() => setMenu(true)} className={cn("flex h-16 flex-col items-center justify-center gap-1 text-[0.6875rem]", !PRIMARY.some((n) => active(n.href)) ? "font-semibold text-accent" : "text-ink-2")}>
+        <button type="button" onClick={() => setMenu(true)} className={cn("flex h-16 flex-col items-center justify-center gap-1 text-[0.6875rem]", !PRIMARY.some((n) => active(n.href)) ? "font-semibold text-ink" : "text-ink-2")}>
           <Menu className="size-5" strokeWidth={1.75} aria-hidden /> Menu
         </button>
       </nav>

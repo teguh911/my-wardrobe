@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "Kelola lemari, pemakaian harian, dan jadwal mencuci.",
   icons: "/icon.svg",
 };
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f8f6f1" }, { media: "(prefers-color-scheme: dark)", color: "#171817" }], viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f5f5f3" }, { media: "(prefers-color-scheme: dark)", color: "#121312" }], viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

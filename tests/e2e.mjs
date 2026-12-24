@@ -120,8 +120,9 @@ async function main(browser) {
       assert.match(await page.locator("main li").first().innerText(), /Jeans/);
       await page.getByRole("button", { name: "List" }).click();
       await page.reload();
-      assert.equal(await page.getByRole("button", { name: "List" }).getAttribute("aria-pressed"), "true");
+      await page.getByRole("button", { name: "List", pressed: true }).waitFor();
       await page.getByRole("button", { name: "Grid" }).click();
+      await page.waitForTimeout(300);
       await page.screenshot({ path: `${shots}/closet.png` });
     });
     await step("catat pemakaian; klik ganda tidak dobel", async () => {
@@ -306,7 +307,7 @@ async function main(browser) {
       await page.getByRole("button", { name: "Gelap" }).click();
       await page.locator("html.dark").waitFor({ state: "attached" });
       await go("/");
-      await page.getByRole("heading", { name: "Halo, Tester" }).waitFor();
+      await page.getByRole("heading", { name: /^Selamat .+, Tester$/ }).waitFor();
       await page.getByText(/^(1|2) hari( \d+ jam)? lagi$/).waitFor();
       await page.screenshot({ path: `${shots}/dashboard-dark.png`, fullPage: true });
       await go("/statistics"); await page.screenshot({ path: `${shots}/statistics-dark.png` });
@@ -387,7 +388,7 @@ async function auth(browser) {
       await page.getByText("Kata sandi salah.").waitFor();
       await page.getByLabel("Kata sandi").fill("rahasia");
       await page.getByRole("button", { name: "Masuk" }).click();
-      await page.getByRole("heading", { name: "Dashboard" }).waitFor();
+      await page.getByRole("heading", { name: /^Selamat / }).waitFor();
       await page.getByRole("button", { name: "Keluar" }).click();
       await page.waitForURL("**/login");
     });

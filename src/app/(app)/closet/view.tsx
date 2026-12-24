@@ -73,7 +73,7 @@ export function ClosetView({ items, archived, initialStatus, initialRepair }: { 
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {list.map((i) => (
                 <li key={i.id}>
-                  <Link href={`/closet/${i.id}`} className="group block h-full rounded-xl border border-line bg-surface p-2.5 shadow-card transition-colors hover:border-line-strong">
+                  <Link href={`/closet/${i.id}`} className="group block h-full rounded-2xl border border-transparent bg-surface p-2.5 shadow-card transition-colors hover:border-line-strong">
                     <ItemPhoto item={i} alt={i.name} />
                     <p className="mt-2.5 line-clamp-2 text-sm leading-snug font-medium group-hover:underline">{i.name}</p>
                     <p className="mb-2 text-xs text-ink-2">{categoryLabel(i.category)}{i.size && `, ${i.size}`}</p>
@@ -84,7 +84,7 @@ export function ClosetView({ items, archived, initialStatus, initialRepair }: { 
               ))}
             </ul>
           ) : (
-            <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface shadow-card">
+            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-transparent bg-surface shadow-card">
               {list.map((i) => (
                 <li key={i.id}>
                   <Link href={`/closet/${i.id}`} className="flex items-center gap-3 p-3 transition-colors hover:bg-muted/60">

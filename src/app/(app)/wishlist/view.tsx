@@ -31,7 +31,7 @@ export function WishlistView({ items }: { items: WishlistItem[] }) {
       {wanted.length === 0 ? <EmptyState icon={Heart} title="Belum ada yang ingin dibeli" action={add}>Catat incaran Anda, lalu pindahkan ke lemari setelah dibeli.</EmptyState> : (
         <ul className="grid gap-4 md:grid-cols-2">
           {wanted.map((i) => (
-            <li key={i.id} className="flex min-w-0 gap-4 rounded-xl border border-line bg-surface p-4 shadow-card">
+            <li key={i.id} className="flex min-w-0 gap-4 rounded-2xl border border-transparent bg-surface p-4 shadow-card">
               <ItemPhoto item={i} alt={i.name} className="w-24 shrink-0 self-start" />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2"><p className="font-medium">{i.name}</p><Badge tone={i.priority === "tinggi" ? "clay" : i.priority === "sedang" ? "sand" : "neutral"}>Prioritas {labelOf(PRIORITIES, i.priority).toLowerCase()}</Badge></div>
