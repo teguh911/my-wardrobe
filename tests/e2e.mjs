@@ -334,7 +334,7 @@ async function main(browser) {
       track(p, errors);
       const width = async (where) => { const w = await p.evaluate(() => document.documentElement.scrollWidth); assert.ok(w <= 360, `${where} selebar ${w}px`); };
       for (const r of ["/", "/closet", "/closet/new", "/daily-wear", "/laundry", "/planner", "/calendar", "/calendar?view=week", "/statistics", "/wishlist", "/settings", "/closet/seed-Jeans"]) {
-        await p.goto(s.url + r); await width(r);
+        await p.goto(s.url + r); await p.locator("main h1").first().waitFor(); await width(r);
         await p.screenshot({ path: `${shots}/m${r.replace(/\W+/g, "-")}.png` });
       }
       await p.getByRole("button", { name: "Menu" }).tap();
